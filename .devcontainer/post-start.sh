@@ -16,7 +16,7 @@ done
 
 docker pull ghcr.io/hiurakiyowoo/xianscan:cpu-latest
 docker rm -f lunar >/dev/null 2>&1 || true
-docker run -d --init --name lunar \
+docker run -d --init --restart unless-stopped --name lunar \
   -e XIANSCAN_BIND=lan \
   -p 8124:8124 \
   -v lunar-config:/config \
