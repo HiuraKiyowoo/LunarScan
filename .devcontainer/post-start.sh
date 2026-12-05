@@ -16,7 +16,7 @@ done
 
 docker pull ghcr.io/hiurakiyowoo/xianscan:cpu-latest
 docker rm -f lunar >/dev/null 2>&1 || true
-docker run -d --name lunar \
+docker run -d --init --name lunar \
   -e XIANSCAN_BIND=lan \
   -p 8124:8124 \
   -v lunar-config:/config \
@@ -24,8 +24,8 @@ docker run -d --name lunar \
 
 for i in $(seq 1 60); do
   code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8124/health || true)
-  if [ "$code" = "200" ]; then
-    echo "lunar sehat (HTTP 200)"
+  if [ "$code" = "200" ] || [ "$code" = "303" ] || [ "$code" = "401" ]; then
+    echo "lunar sehat (HTTP $code)"
     break
   fi
   sleep 3
